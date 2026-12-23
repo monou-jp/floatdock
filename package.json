@@ -1,0 +1,23 @@
+{
+  "name": "floatdock",
+  "version": "1.1.0",
+  "description": "Tiny CTA widget for existing websites. Floating / bottom-bar / expand-fab with a single script tag.",
+  "private": true,
+  "main": "floatdock.js",
+  "files": [
+    "floatdock.js"
+  ],
+  "scripts": {
+    "test": "node --check floatdock.js && node test/floatdock.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/monou-jp/floatdock.git"
+  },
+  "homepage": "https://monou-jp.github.io/floatdock/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

@@ -160,12 +160,22 @@
     .mode-btn.active { background: rgba(78,161,255,.2); border-color: var(--accent); color: #fff; }
 
     section { scroll-margin-top: 80px; }
+
+    .table-fd {
+      --bs-table-bg: transparent;
+      --bs-table-color: var(--text);
+      --bs-table-border-color: var(--line);
+      color: var(--text);
+    }
+    .table-fd th { color: var(--muted); font-weight: 800; }
+    .table-fd td:first-child { white-space: nowrap; }
+    .table-fd code { font-size: 0.8rem; }
   </style>
 
   <!-- =========================================================
        floatdock.js が読む設定（デモ用）
+       floatdock.js 内の CONFIG を window.FLOATDOCK_CONFIG で上書きします
        本番は floatdock.js 内に設定を内蔵してもOK
-       ※ あなたの実装が window.FLOATDOCK_CONFIG を読む前提
   ========================================================== -->
   <script>
     window.FLOATDOCK_CONFIG = {
@@ -188,8 +198,17 @@
     };
   </script>
 
-  <!-- floatdock 本体（同階層に置く） -->
-  <script src="../floatdock.js" defer></script>
+  <!-- floatdock 本体
+       ローカルではリポジトリ直下の ../floatdock.js を読み込み、
+       GitHub Pages（/docs 公開で ../ が存在しない）では jsDelivr 経由で読み込む -->
+  <script>
+    function floatdockFallback() {
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/gh/monou-jp/floatdock@main/floatdock.js";
+      document.head.appendChild(s);
+    }
+  </script>
+  <script src="../floatdock.js" defer onerror="floatdockFallback()"></script>
 </head>
 
 <body>
@@ -213,10 +232,12 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#whatsnew">What's new</a></li>
         <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
         <li class="nav-item"><a class="nav-link" href="#modes">Modes</a></li>
         <li class="nav-item"><a class="nav-link" href="#usage">Usage</a></li>
         <li class="nav-item"><a class="nav-link" href="#config">Config</a></li>
+        <li class="nav-item"><a class="nav-link" href="#api">API / Events</a></li>
         <li class="nav-item"><a class="nav-link" href="#constraints">Constraints</a></li>
         <li class="nav-item ms-lg-3">
           <a class="btn btn-outline-custom px-3 py-2" href="https://github.com/monou-jp/floatdock">
@@ -246,6 +267,8 @@
           <span class="chip good">Single file</span>
           <span class="chip warn">Hide on scroll</span>
           <span class="chip blue">3 mobile modes</span>
+          <span class="chip good">Analytics ready</span>
+          <span class="chip warn">v1.1.0</span>
         </div>
 
         <div class="d-flex flex-wrap gap-2 mb-5">
@@ -256,8 +279,9 @@
 
         <div class="pt-4 border-top" style="border-color: rgba(255,255,255,.1) !important;">
           <p class="small text-muted mb-0">
-            このページは「紹介ページ」用のサンプルです。右のプレビューは見た目のモックで、
-            実際の floatdock はこのページ末尾で読み込まれます（<code>./floatdock.js</code>）。
+            このページは「紹介ページ」用のサンプルです。右のプレビューは見た目のモックですが、
+            このページ自体にも実際の floatdock（<code>../floatdock.js</code>）が読み込まれており、
+            モードを切り替えると画面端の本物のウィジェットも切り替わります。
           </p>
         </div>
       </div>
@@ -319,6 +343,68 @@
   </div>
 </section>
 
+<!-- What's new -->
+<section class="py-5" id="whatsnew">
+  <div class="container">
+    <h2 class="h5 fw-bold mb-4 d-flex align-items-center">
+      <span class="me-2" style="width:24px; height:2px; background:var(--accent);"></span> What's new in v1.1.0
+    </h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 p-4">
+          <span class="chip good align-self-start">Added</span>
+          <ul class="small text-muted mb-0 ps-3">
+            <li><code>window.FLOATDOCK_CONFIG</code> で設定上書き</li>
+            <li><code>excludePaths</code> でページ除外</li>
+            <li>クリックイベント / GTM・GA4 連携</li>
+            <li><code>FloatDock</code> API</li>
+            <li>PCでも bottom-bar / expand-fab / none</li>
+            <li><code>showAtBottom</code>、<code>map</code>・<code>home</code> アイコン</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 p-4">
+          <span class="chip blue align-self-start">Fixed</span>
+          <ul class="small text-muted mb-0 ps-3">
+            <li>ゆっくりスクロールで隠れない</li>
+            <li>スマホのアドレスバー伸縮でちらつく</li>
+            <li>隠れている間もクリックできる</li>
+            <li>expand-fab のレイアウト崩れ</li>
+            <li>外側タップでページのクリックを妨げる</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 p-4">
+          <span class="chip warn align-self-start">Security</span>
+          <ul class="small text-muted mb-0 ps-3">
+            <li><code>javascript:</code> 等のURLをブロック</li>
+            <li><code>innerHTML</code> を廃止</li>
+            <li>設定値をCSSへ文字列連結しない</li>
+            <li>CSP nonce 対応</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 p-4">
+          <span class="chip align-self-start">Accessibility</span>
+          <ul class="small text-muted mb-0 ps-3">
+            <li><code>aria-expanded</code> / Escで閉じる</li>
+            <li>フォーカスリング</li>
+            <li>ネイティブリンク遷移（Ctrl+クリック可）</li>
+            <li><code>prefers-reduced-motion</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mt-3 mb-0">
+      すべての変更点は <a class="text-white" href="https://github.com/monou-jp/floatdock/blob/main/CHANGELOG.md">CHANGELOG.md</a> をご覧ください。
+      ※ 旧バージョンから更新する場合、ファイル内 <code>CONFIG</code> の既定値がサンプル値に変わっているため、URL を再設定してください。
+    </p>
+  </div>
+</section>
+
 <!-- Features -->
 <section class="py-5" id="features">
   <div class="container">
@@ -365,7 +451,28 @@
         <div class="card h-100 p-4 shadow-sm">
           <div class="mb-3 text-white fs-4"><i class="bi bi-universal-access"></i></div>
           <h3 class="card-title mb-2">Accessible</h3>
-          <p class="card-text mb-0">適切な <code>aria-label</code> を付与。最低限のアクセシビリティを確保。</p>
+          <p class="card-text mb-0"><code>aria-expanded</code>・Escで閉じる・フォーカスリング・<code>prefers-reduced-motion</code> に対応。</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 p-4 shadow-sm">
+          <div class="mb-3 text-success fs-4"><i class="bi bi-graph-up-arrow"></i></div>
+          <h3 class="card-title mb-2">Click analytics</h3>
+          <p class="card-text mb-0">クリック時に <code>floatdock:click</code> イベントを発火。GTM / GA4 への送信も設定1行で。</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 p-4 shadow-sm">
+          <div class="mb-3 text-info fs-4"><i class="bi bi-signpost-split"></i></div>
+          <h3 class="card-title mb-2">Exclude pages</h3>
+          <p class="card-text mb-0"><code>excludePaths</code> で問い合わせページ・完了ページなど、出したくないページを指定。</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 p-4 shadow-sm">
+          <div class="mb-3 text-warning fs-4"><i class="bi bi-shield-check"></i></div>
+          <h3 class="card-title mb-2">Secure by default</h3>
+          <p class="card-text mb-0"><code>javascript:</code> などの危険なURLをブロック。<code>innerHTML</code> 不使用、CSP nonce 対応。</p>
         </div>
       </div>
     </div>
@@ -386,7 +493,8 @@
           </h3>
           <ul class="list-unstyled mb-0 small text-muted">
             <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> <span class="kbd">floating</span>（右下/右上/左下/左上）</li>
-            <li><i class="bi bi-check2 text-primary me-2"></i> サイズ・文言・サブラベルを設定可能</li>
+            <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> サイズ・文言・サブラベル・色を設定可能</li>
+            <li><i class="bi bi-check2 text-primary me-2"></i> <span class="kbd">bottom-bar</span> / <span class="kbd">expand-fab</span> / <span class="kbd">none</span> も選択可</li>
           </ul>
         </div>
       </div>
@@ -398,7 +506,8 @@
           <ul class="list-unstyled mb-0 small text-muted">
             <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> <span class="kbd">bottom-bar</span>：下部固定2ボタン</li>
             <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> <span class="kbd">floating</span>：丸型または角丸ボタン</li>
-            <li><i class="bi bi-check2 text-primary me-2"></i> <span class="kbd">expand-fab</span>：タップで縦展開メニュー</li>
+            <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> <span class="kbd">expand-fab</span>：タップで縦展開メニュー</li>
+            <li><i class="bi bi-check2 text-primary me-2"></i> <span class="kbd">none</span>：表示しない</li>
           </ul>
         </div>
       </div>
@@ -458,13 +567,20 @@ window.FLOATDOCK_CONFIG = {
   lineUrl: "https://lin.ee/xxxxxx",
   contactUrl: "/contact",
   display: {
-    desktop: "floating",
-    mobile: "bottom-bar" // "bottom-bar" | "floating" | "expand-fab"
+    desktop: "floating",  // "floating" | "bottom-bar" | "expand-fab" | "none"
+    mobile: "bottom-bar"  // "bottom-bar" | "floating" | "expand-fab" | "none"
   },
+  excludePaths: ["/contact", "/thanks/*"], // 表示しないページ
   hideOnScroll: {
     enabled: true,
     hideDirection: "down",
-    hideAfter: 120
+    hideAfter: 120,
+    showAtBottom: true
+  },
+  desktopFloating: { label: "公式LINE", bg: "#06C755", color: "#FFFFFF" },
+  analytics: { dataLayer: true },          // GTM に floatdock_click を送信
+  onClick: function (detail, event) {     // false を返すと遷移をキャンセル
+    console.log(detail.id, detail.url);
   }
 };</code></pre>
         </div>
@@ -485,7 +601,109 @@ window.FLOATDOCK_CONFIG = {
           <span class="badge bg-dark border border-secondary text-muted">contactUrl</span>
           <span class="badge bg-dark border border-secondary text-muted">breakpoint</span>
           <span class="badge bg-dark border border-secondary text-muted">hideOnScroll</span>
+          <span class="badge bg-dark border border-secondary text-muted">excludePaths</span>
+          <span class="badge bg-dark border border-secondary text-muted">analytics</span>
+          <span class="badge bg-dark border border-secondary text-muted">onClick</span>
+          <span class="badge bg-dark border border-secondary text-muted">cspNonce</span>
         </div>
+        <p class="small text-muted mt-3 mb-0">
+          優先順位：<span class="kbd">DEFAULTS</span> &lt; <span class="kbd">CONFIG</span>（ファイル内） &lt;
+          <span class="kbd">window.FLOATDOCK_CONFIG</span> &lt; <span class="kbd">FloatDock.update(config)</span>
+        </p>
+      </div>
+    </div>
+
+    <h3 class="h6 fw-bold mt-5 mb-3">Options</h3>
+    <div class="table-responsive">
+      <table class="table table-fd table-sm align-middle small">
+        <thead><tr><th>キー</th><th>既定値</th><th>説明</th></tr></thead>
+        <tbody>
+          <tr><td><code>zIndex</code></td><td><code>99999</code></td><td>重なり順</td></tr>
+          <tr><td><code>breakpoint</code></td><td><code>768</code></td><td>この幅(px)未満をスマホとして扱う</td></tr>
+          <tr><td><code>lineUrl</code> / <code>contactUrl</code></td><td><code>""</code></td><td>各ボタンの <code>url</code> が空のときに使う既定リンク</td></tr>
+          <tr><td><code>display.desktop</code></td><td><code>"floating"</code></td><td><code>floating</code> | <code>bottom-bar</code> | <code>expand-fab</code> | <code>none</code></td></tr>
+          <tr><td><code>display.mobile</code></td><td><code>"bottom-bar"</code></td><td><code>bottom-bar</code> | <code>floating</code> | <code>expand-fab</code> | <code>none</code></td></tr>
+          <tr><td><code>excludePaths</code> <span class="chip good py-0 px-2 mb-0">new</span></td><td><code>[]</code></td><td>表示しないページ。<code>"/contact"</code> 完全一致、<code>"/blog/*"</code> 前方一致、<code>/^\/lp/</code> 正規表現</td></tr>
+          <tr><td><code>hideOnScroll</code></td><td>—</td><td><code>enabled</code>, <code>hideDirection</code>, <code>hideAfter</code>, <code>minDelta</code>, <code>showAtTop</code>, <code>topThreshold</code>, <code>showAtBottom</code> <span class="chip good py-0 px-2 mb-0">new</span>, <code>bottomThreshold</code>, <code>animationMs</code></td></tr>
+          <tr><td><code>desktopFloating</code></td><td>—</td><td><code>label</code>, <code>subLabel</code>, <code>position</code>, <code>offsetX/Y</code>, <code>width</code>, <code>height</code>, <code>showIcon</code>, <code>icon</code>・<code>bg</code>・<code>color</code>・<code>scheme</code>・<code>ariaLabel</code> <span class="chip good py-0 px-2 mb-0">new</span></td></tr>
+          <tr><td><code>mobileBottomBar</code></td><td>—</td><td><code>left</code> / <code>right</code>（ボタン定義）, <code>height</code>, <code>safeArea</code>, <code>reserveSpace</code>, <code>ariaLabel</code></td></tr>
+          <tr><td><code>mobileFloating</code></td><td>—</td><td><code>position</code>, <code>size</code>, <code>shape</code>, <code>bg</code>, <code>color</code>, <code>icon</code>, <code>label</code>, <code>ariaLabel</code>, <code>scheme</code></td></tr>
+          <tr><td><code>mobileExpandFab</code></td><td>—</td><td><code>items</code>（ボタン定義の配列）, <code>mainIcon</code>, <code>mainLabel</code>, <code>mainBg</code>, <code>mainColor</code>, <code>closeOnOutsideTap</code>, <code>closeOnNavigate</code>, <code>closeOnEscape</code></td></tr>
+          <tr><td><code>theme</code></td><td>—</td><td><code>shadow</code>, <code>radius</code>, <code>barRadiusTop</code>, <code>fontFamily</code></td></tr>
+          <tr><td><code>analytics</code> <span class="chip good py-0 px-2 mb-0">new</span></td><td>—</td><td><code>dataLayer</code>, <code>gtag</code>, <code>eventName</code>（既定 <code>"floatdock_click"</code>）</td></tr>
+          <tr><td><code>onClick</code> <span class="chip good py-0 px-2 mb-0">new</span></td><td><code>null</code></td><td><code>function (detail, event)</code>。<code>false</code> を返すと遷移をキャンセル</td></tr>
+          <tr><td><code>allowedProtocols</code> <span class="chip good py-0 px-2 mb-0">new</span></td><td>http, https, tel, mailto, sms</td><td>リンクとして許可するプロトコル</td></tr>
+          <tr><td><code>cspNonce</code> <span class="chip good py-0 px-2 mb-0">new</span></td><td><code>""</code></td><td><code>&lt;style&gt;</code> に付与する nonce（省略時は <code>&lt;script nonce&gt;</code> を自動使用）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h6 fw-bold mt-4 mb-3">ボタン定義（<code>left</code> / <code>right</code> / <code>items[]</code>）</h3>
+    <div class="code-block">
+<pre><code>{
+  id: "line",          // 計測用ID（省略時は bar-left / fab-item-0 など）
+  label: "LINEで相談",
+  url: "https://lin.ee/xxxxxx",
+  scheme: "auto",      // "auto"（外部ドメインは新規タブ）| "new-tab" | "same-tab"
+  icon: "line",        // phone | mail | calendar | chat | line | map | home | menu | plus | close | chevronUp | dot
+  bg: "#06C755",
+  color: "#FFFFFF",
+  ariaLabel: ""        // 読み上げテキスト（任意）
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- API / Events -->
+<section class="py-5" id="api">
+  <div class="container">
+    <h2 class="h5 fw-bold mb-4 d-flex align-items-center">
+      <span class="me-2" style="width:24px; height:2px; background:var(--accent);"></span> API / Events
+    </h2>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h3 class="h6 fw-bold mb-3"><i class="bi bi-braces me-2"></i>JavaScript API</h3>
+        <div class="table-responsive">
+          <table class="table table-fd table-sm align-middle small">
+            <tbody>
+              <tr><td><code>FloatDock.update(config?)</code></td><td>設定を上書きして再描画。引数なしなら設定を読み直すだけ</td></tr>
+              <tr><td><code>FloatDock.refresh()</code></td><td>画面幅・<code>excludePaths</code> を再判定（SPAの遷移後に）</td></tr>
+              <tr><td><code>FloatDock.hide()</code> / <code>show()</code></td><td>強制的に隠す / 表示に戻す</td></tr>
+              <tr><td><code>FloatDock.openMenu()</code> / <code>closeMenu()</code></td><td>expand-fab を開く / 閉じる</td></tr>
+              <tr><td><code>FloatDock.destroy()</code></td><td>DOM・イベント・スタイルをすべて削除</td></tr>
+              <tr><td><code>FloatDock.getConfig()</code></td><td>現在の設定（コピー）を取得</td></tr>
+              <tr><td><code>FloatDock.version</code></td><td>バージョン文字列</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted mb-0">旧API名 <code>window.LineWidget</code> も同じオブジェクトを指すため、そのまま動作します。</p>
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-custom btn-sm" type="button" id="apiHide"><i class="bi bi-eye-slash me-1"></i>hide()</button>
+          <button class="btn btn-outline-custom btn-sm" type="button" id="apiShow"><i class="bi bi-eye me-1"></i>show()</button>
+          <button class="btn btn-outline-custom btn-sm" type="button" id="apiOpen"><i class="bi bi-list me-1"></i>openMenu()</button>
+        </div>
+        <p class="small text-muted mt-2 mb-0">↑ このページの実ウィジェットを操作できます（openMenu は expand-fab 表示時のみ）。</p>
+      </div>
+
+      <div class="col-lg-6">
+        <h3 class="h6 fw-bold mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Click events / Analytics</h3>
+        <div class="code-block">
+<pre><code>// 1) イベントで受け取る
+window.addEventListener("floatdock:click", function (e) {
+  console.log(e.detail); // { id, mode, label, url }
+  // e.preventDefault(); で遷移をキャンセル
+});
+
+// 2) GTM / GA4 に送信
+window.FLOATDOCK_CONFIG = {
+  analytics: { dataLayer: true, gtag: false, eventName: "floatdock_click" }
+};
+// dataLayer.push({ event: "floatdock_click",
+//   floatdock_id, floatdock_mode, link_text, link_url })</code></pre>
+        </div>
+        <div class="small text-muted mb-1 fw-bold">Live event log（このページのウィジェットをクリックすると表示。遷移はキャンセルされます）</div>
+        <div class="code-block py-2 mt-1" style="min-height:60px;"><pre class="m-0"><code id="eventLog">// waiting for floatdock:click ...</code></pre></div>
       </div>
     </div>
   </div>
@@ -502,7 +720,8 @@ window.FLOATDOCK_CONFIG = {
         <div class="card p-4 h-100 border-warning border-opacity-25">
           <h3 class="card-title mb-3 text-warning">1) CSP (Content Security Policy)</h3>
           <div class="small text-muted">
-            <p>サイト側で CSP が厳しい場合、外部JSの読み込みや動的な <code>&lt;style&gt;</code> 挿入が制限されることがあります。</p>
+            <p>サイト側で CSP が厳しい場合、外部JSの読み込みや動的な <code>&lt;style&gt;</code> 挿入が制限されることがあります。
+              <code>&lt;script nonce="..."&gt;</code> で読み込むと、同じ nonce が自動で <code>&lt;style&gt;</code> に付与されます（<code>cspNonce</code> で明示指定も可）。</p>
             <div class="alert alert-dark p-3 border-secondary mb-3" style="background: rgba(0,0,0,.2);">
               <h4 class="small fw-bold mb-1">How to check</h4>
               <p class="mb-0 x-small">DevTools → Network で <code>Content-Security-Policy</code> ヘッダを確認してください。</p>
@@ -518,7 +737,9 @@ window.FLOATDOCK_CONFIG = {
             <p>React/Vueなどでページ遷移時にDOMが再生成される場合、ウィジェットが消えることがあります。</p>
             <div class="code-block py-2 mb-3">
 <pre class="m-0"><code class="x-small">// 遷移後に再初期化
-window.LineWidget?.update?.();</code></pre>
+window.FloatDock?.refresh?.();
+// 設定ごと読み直す場合
+window.FloatDock?.update?.();</code></pre>
             </div>
             <p class="mb-0">各フレームワークのルーター・フック内で上記を実行してください。</p>
           </div>
@@ -576,6 +797,7 @@ window.LineWidget?.update?.();</code></pre>
       <div class="col-md-6 text-md-end">
         <div class="d-flex flex-wrap gap-2 justify-content-md-end">
           <a class="btn btn-outline-custom" href="#demo">Back to top</a>
+          <a class="btn btn-outline-custom" href="https://github.com/monou-jp/floatdock/blob/main/CHANGELOG.md">Changelog</a>
           <a class="btn btn-primary-custom px-4" href="https://github.com/monou-jp/floatdock">GitHub</a>
         </div>
       </div>
@@ -649,25 +871,39 @@ window.LineWidget?.update?.();</code></pre>
   // initial
   showMode("bottom-bar");
 
-  // ---- optional: sync to real floatdock (if your floatdock reads window.FLOATDOCK_CONFIG) ----
+  // ---- sync to real floatdock ----
+  // デモなので PC でも同じモードを表示する（PC の "floating" は横長ボタン）
   function applyToReal(mode) {
-    try {
-      window.FLOATDOCK_CONFIG = window.FLOATDOCK_CONFIG || {};
-      window.FLOATDOCK_CONFIG.display = window.FLOATDOCK_CONFIG.display || { desktop: "floating", mobile: "bottom-bar" };
-      window.FLOATDOCK_CONFIG.display.mobile = mode;
-
-      window.FLOATDOCK_CONFIG.hideOnScroll = window.FLOATDOCK_CONFIG.hideOnScroll || {};
-      window.FLOATDOCK_CONFIG.hideOnScroll.enabled = !!segHide.checked;
-
-      if (window.LineWidget && typeof window.LineWidget.update === "function") {
-        window.LineWidget.update();
-      }
-    } catch (e) {}
+    if (!window.FloatDock || typeof window.FloatDock.update !== "function") return;
+    window.FloatDock.update({
+      display: { desktop: mode, mobile: mode },
+      hideOnScroll: { enabled: !!segHide.checked }
+    });
   }
 
   segBar.addEventListener("click", function(){ applyToReal("bottom-bar"); });
   segFloat.addEventListener("click", function(){ applyToReal("floating"); });
   segFab.addEventListener("click", function(){ applyToReal("expand-fab"); });
+  // ---- API demo buttons ----
+  function fd(method) {
+    return function () {
+      if (window.FloatDock && typeof window.FloatDock[method] === "function") window.FloatDock[method]();
+    };
+  }
+  document.getElementById("apiHide").addEventListener("click", fd("hide"));
+  document.getElementById("apiShow").addEventListener("click", fd("show"));
+  document.getElementById("apiOpen").addEventListener("click", function (e) {
+    e.stopPropagation(); // 外側タップ判定で即閉じないように
+    fd("openMenu")();
+  });
+
+  // ---- live event log ----
+  var eventLog = document.getElementById("eventLog");
+  window.addEventListener("floatdock:click", function (e) {
+    e.preventDefault(); // デモなので遷移しない
+    eventLog.textContent = "floatdock:click " + JSON.stringify(e.detail, null, 2);
+  });
+
   segHide.addEventListener("change", function(){
     var active = segBar.classList.contains("active") ? "bottom-bar" :
             segFloat.classList.contains("active") ? "floating" : "expand-fab";
@@ -675,13 +911,5 @@ window.LineWidget?.update?.();</code></pre>
   });
 </script>
 
-<!--
-  ============================================================
-  この紹介ページを floatdock の実デモとして動かすための注意
-  ============================================================
-  あなたの floatdock.js が「ページ側設定」を読むなら、初期化で
-    cfg = deepMerge(DEFAULTS, window.FLOATDOCK_CONFIG || CONFIG);
-  のようにしておくと、このページのモード切替がそのまま反映されます。
--->
 </body>
 </html>
