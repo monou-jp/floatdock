@@ -7,6 +7,7 @@
 
 ### Fixed
 - デモページ（GitHub Pages）が `../floatdock.js` を参照して 404 になっていた問題を修正。`docs/floatdock.js` にコピーを置き、それを読み込むように変更（jsDelivr へのフォールバックは廃止）
+- デモページに favicon（`docs/favicon.svg`）を追加し、`/favicon.ico` の 404 を解消
 
 ### Added
 - `npm run sync-docs`: `floatdock.js` を `docs/` にコピー。`npm test` で同期チェックも実施
