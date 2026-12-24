@@ -9,7 +9,7 @@
  */
 
 /*!
- * FloatDock v1.1.0
+ * FloatDock v1.1.1
  * Copyright (c) 2026 門王 (https://monou.jp)
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -44,7 +44,7 @@
     // 二重読み込み防止（同じページで2回 <script> されても1つだけ動かす）
     if (window.FloatDock && window.FloatDock.__floatdock) return;
 
-    var VERSION = "1.1.0";
+    var VERSION = "1.1.1";
     var CURRENT_SCRIPT = document.currentScript;
     var SCRIPT_NONCE = CURRENT_SCRIPT ? (CURRENT_SCRIPT.nonce || CURRENT_SCRIPT.getAttribute("nonce") || "") : "";
 

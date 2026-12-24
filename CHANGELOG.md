@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
 ### Fixed
 - デモページ（GitHub Pages）が `../floatdock.js` を参照して 404 になっていた問題を修正。`docs/floatdock.js` にコピーを置き、それを読み込むように変更（jsDelivr へのフォールバックは廃止）
 - デモページに favicon（`docs/favicon.svg`）を追加し、`/favicon.ico` の 404 を解消
@@ -81,7 +83,8 @@
 - PC: フローティング / スマホ: `bottom-bar`・`floating`・`expand-fab`
 - スクロール時に隠す機能
 
-[Unreleased]: https://github.com/monou-jp/floatdock/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/monou-jp/floatdock/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/monou-jp/floatdock/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/monou-jp/floatdock/compare/1bf3acb...v1.1.0
 [1.0.3]: https://github.com/monou-jp/floatdock/commit/1bf3acb
 [1.0.2]: https://github.com/monou-jp/floatdock/commit/80bac6c

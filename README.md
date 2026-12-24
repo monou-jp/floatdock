@@ -104,7 +104,7 @@ FloatDock.openMenu();  // expand-fab を開く
 FloatDock.closeMenu(); // expand-fab を閉じる
 FloatDock.destroy();   // DOM・イベント・スタイルをすべて削除
 FloatDock.getConfig(); // 現在の設定（コピー）を取得
-FloatDock.version;     // "1.1.0"
+FloatDock.version;     // "1.1.1"
 ```
 
 旧 API 名 `window.LineWidget` も同じオブジェクトを指すため、そのまま動作します。
