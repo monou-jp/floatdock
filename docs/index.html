@@ -199,16 +199,9 @@
   </script>
 
   <!-- floatdock 本体
-       ローカルではリポジトリ直下の ../floatdock.js を読み込み、
-       GitHub Pages（/docs 公開で ../ が存在しない）では jsDelivr 経由で読み込む -->
-  <script>
-    function floatdockFallback() {
-      var s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/gh/monou-jp/floatdock@main/floatdock.js";
-      document.head.appendChild(s);
-    }
-  </script>
-  <script src="../floatdock.js" defer onerror="floatdockFallback()"></script>
+       GitHub Pages は docs/ のみ公開されるため、docs/floatdock.js（ルートのコピー）を読み込む。
+       更新時は `npm run sync-docs` でコピーし、`npm test` で同一内容かをチェックする。 -->
+  <script src="./floatdock.js" defer></script>
 </head>
 
 <body>
@@ -280,8 +273,7 @@
         <div class="pt-4 border-top" style="border-color: rgba(255,255,255,.1) !important;">
           <p class="small text-muted mb-0">
             このページは「紹介ページ」用のサンプルです。右のプレビューは見た目のモックですが、
-            このページ自体にも実際の floatdock が読み込まれており（ローカルでは <code>../floatdock.js</code>、
-            公開サイトでは jsDelivr 経由）、モードを切り替えると画面端の本物のウィジェットも切り替わります。
+            このページ自体にも実際の floatdock（<code>docs/floatdock.js</code>）が読み込まれており、モードを切り替えると画面端の本物のウィジェットも切り替わります。
           </p>
         </div>
       </div>

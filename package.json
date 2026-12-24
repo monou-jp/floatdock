@@ -8,7 +8,8 @@
     "floatdock.js"
   ],
   "scripts": {
-    "test": "node --check floatdock.js && node test/floatdock.test.js"
+    "test": "node --check floatdock.js && node scripts/sync-docs.js --check && node test/floatdock.test.js",
+    "sync-docs": "node scripts/sync-docs.js"
   },
   "repository": {
     "type": "git",

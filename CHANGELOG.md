@@ -3,6 +3,14 @@
 このプロジェクトの主な変更点を記録します。
 形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準拠し、バージョン番号は [Semantic Versioning](https://semver.org/lang/ja/) に従います。
 
+## [Unreleased]
+
+### Fixed
+- デモページ（GitHub Pages）が `../floatdock.js` を参照して 404 になっていた問題を修正。`docs/floatdock.js` にコピーを置き、それを読み込むように変更（jsDelivr へのフォールバックは廃止）
+
+### Added
+- `npm run sync-docs`: `floatdock.js` を `docs/` にコピー。`npm test` で同期チェックも実施
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
@@ -72,6 +80,7 @@
 - PC: フローティング / スマホ: `bottom-bar`・`floating`・`expand-fab`
 - スクロール時に隠す機能
 
+[Unreleased]: https://github.com/monou-jp/floatdock/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/monou-jp/floatdock/compare/1bf3acb...v1.1.0
 [1.0.3]: https://github.com/monou-jp/floatdock/commit/1bf3acb
 [1.0.2]: https://github.com/monou-jp/floatdock/commit/80bac6c

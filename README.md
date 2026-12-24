@@ -134,8 +134,12 @@ window.addEventListener("floatdock:click", function (e) {
 
 ```bash
 npm install
-npm test   # 構文チェック + jsdom による動作テスト
+npm test          # 構文チェック + docs/floatdock.js の同期チェック + jsdom による動作テスト
+npm run sync-docs # floatdock.js を docs/ にコピー（デモページ用）
 ```
+
+GitHub Pages は `docs/` のみを公開するため、デモページは `docs/floatdock.js`（ルートの `floatdock.js` のコピー）を読み込みます。
+`floatdock.js` を変更したら `npm run sync-docs` を実行してください。
 
 ## セキュリティ
 
